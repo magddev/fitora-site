@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تحميل Fitora: أندرويد وويندوز</title>
+  <meta name="description" content="نزّل Fitora على موبايل أندرويد أو كمبيوتر ويندوز.">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="../">Fitora</a>
+      <a class="link hide-sm" href="../#grow">موبايل وكمبيوتر</a>
+      <a class="link hide-sm" href="../#plans">الباقات</a>
+      <a class="link" href="./" aria-current="page">تحميل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" style="padding-bottom: 48px">
+  <div class="wrap">
+    <h1>نزّل Fitora</h1>
+    <p class="lead" id="hint">على الموبايل لوحده، أو على الكمبيوتر، أو الاتنين على نفس المحل.</p>
+  </div>
+</div>
+
+<section class="download">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card" id="android">
+        <h3>أندرويد</h3>
+        <p>الموبايل أو التابلت. أندرويد 7 أو أحدث.</p>
+        <div class="meta">الإصدار <bdi data-v="android.version">-</bdi> · <bdi data-v="android.size">-</bdi></div>
+        <a class="btn primary" data-href="android.file" href="Fitora.apk" download>نزّل التطبيق (APK)</a>
+        <a class="btn outline" data-href="android.store" href="#" hidden>Google Play</a>
+        <p class="meta" style="margin-top: 12px">الموبايل قديم والتطبيق مارضيش يتسطّب؟ <a data-href="android.oldFile" href="Fitora-old-phones.apk" download>نزّل نسخة الموبايلات القديمة</a></p>
+        <div class="note">
+          أول مرة بس: لو الموبايل قال "مصدر غير معروف"، افتح الإعدادات اللي بيوديك ليها واسمح للمتصفح يسطّب، وبعدين ارجع وافتح الملف.
+          التحديثات الجاية بتنزل فوق النسخة القديمة وبياناتك زي ما هي، والتطبيق بيقولك لما يبقى فيه نسخة جديدة.
+        </div>
+        <div class="note">
+          أول 14 يوم تجربة كاملة ومن غير نت. بعدها التفعيل محتاج نت مرة واحدة بس، وبعد كده التطبيق يشتغل أوفلاين عادي.
+          <a href="../#subscribe">اطلب الاشتراك</a> وهنكلمك.
+        </div>
+      </div>
+
+      <div class="card" id="windows">
+        <h3>ويندوز</h3>
+        <p>ويندوز 10 أو 11، 64 بت. للكاشير في المحل أو للمخزن.</p>
+        <div class="meta">الإصدار <bdi data-v="windows.version">-</bdi> · <bdi data-v="windows.size">-</bdi></div>
+        <a class="btn primary" data-href="windows.file" href="Fitora-Setup.exe" download>نزّل البرنامج</a>
+        <div class="note">
+          مش محتاج صلاحيات أدمن. لو ويندوز قال "Windows protected your PC" دوس "More info" وبعدين "Run anyway".
+          بيانات المحل بتتحفظ في Documents، والتحديث أو إلغاء التسطيب مابيمسحهاش.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px">
+      <h3>عندك المحل على الموبايل وعايزه على الكمبيوتر؟</h3>
+      <ol class="steps">
+        <li>على الموبايل: المزيد ← "شغّل المحل على أكتر من جهاز"، وكمّل الخطوات لحد ما يقولك إن البيانات اترفعت.</li>
+        <li>نزّل برنامج ويندوز من فوق وسطّبه.</li>
+        <li>أول ما يفتح اختار "عندي حساب"، وادخل بنفس الإيميل، واختار المحل.</li>
+        <li>المحل بينزل بكل بياناته، والموظفين بيدخلوا بنفس أرقامهم السرية.</li>
+      </ol>
+      <p class="note" style="margin-top: 4px">الجهازين بيبيعوا عادي لو النت قطع، وبيتزامنوا لوحدهم لما يرجع.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Fitora</span>
+    <a href="../">الرئيسية</a>
+    <a href="../privacy/">سياسة الخصوصية</a>
+  </div>
+</footer>
+
+<script>
+  // version.json is written by tool/publish_website.ps1 next to the files.
+  // Without it (or without JS) the links above still point at the files.
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) document.getElementById('android').style.order = -1;
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      if (!v) return;
+      function get(path) { return path.split('.').reduce(function (o, k) { return o && o[k]; }, v); }
+      document.querySelectorAll('[data-v]').forEach(function (el) { var x = get(el.dataset.v); if (x) el.textContent = x; });
+      document.querySelectorAll('[data-href]').forEach(function (el) {
+        var x = get(el.dataset.href); if (x) { el.href = x; el.hidden = false; }
+      });
+    }).catch(function () {});
+  })();
+</script>
+</body>
+</html>

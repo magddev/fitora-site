@@ -1,0 +1,15 @@
+﻿{
+    "windows":  {
+                    "version":  "0.6.1",
+                    "size":  "15.4 MB",
+                    "file":  "Fitora-Setup.exe"
+                },
+    "android":  {
+                    "version":  "0.6.1",
+                    "size":  "32.9 MB",
+                    "file":  "Fitora.apk",
+                    "oldFile":  "Fitora-old-phones.apk",
+                    "store":  "https://play.google.com/store/apps/details?id=com.fitora.pos"
+                },
+    "published":  "2026-12-18T03:00:40Z"
+}

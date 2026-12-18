@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حذف حساب Fitora</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="../">Fitora</a>
+      <a class="link" href="../download/">تحميل</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap prose">
+    <h1>حذف حساب Fitora</h1>
+    <p>لو عملت حساب Fitora (عشان تربط المحل بالسحابة) وعايز تحذفه، تقدر تطلب ده بطريقتين:</p>
+    <ol>
+      <li><strong>من البرنامج:</strong> الإعدادات ← الحساب والسحابة ← "احذف حسابي".</li>
+      <li><strong>من الصفحة دي:</strong> اكتب إيميل الحساب تحت وابعت الطلب.</li>
+    </ol>
+
+    <h2>إيه اللي بيتحذف</h2>
+    <ul>
+      <li>حسابك (الإيميل وكلمة السر) وعضويتك في المحلات.</li>
+      <li>لو انت صاحب المحل ومفيش مالك تاني: المحل بيتقفل، ونسخته على السحابة (المنتجات والفواتير والعملاء والصور) بتتمسح.</li>
+    </ul>
+    <h2>إيه اللي بيفضل</h2>
+    <ul>
+      <li>البيانات اللي على جهازك نفسه، لحد ما تمسح التطبيق أو بياناته.</li>
+      <li>سجل المدفوعات اللي دفعتها لـ Fitora (لازم للحسابات والضرايب).</li>
+    </ul>
+    <p>بننفّذ الطلب خلال 30 يوم، وممكن نكلمك على الإيميل نتأكد إن الطلب منك.</p>
+
+    <form id="del-form" class="card form" novalidate>
+      <label>إيميل الحساب *<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+      <label>رقم الموبايل (اختياري)<input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+      <label>اسم المحل (اختياري)<input name="shop" type="text"></label>
+      <label>حاجة عايز تقولها (اختياري)<textarea name="notes" rows="3" maxlength="500"></textarea></label>
+      <div class="actions"><button class="btn primary" type="submit">ابعت طلب الحذف</button></div>
+      <p class="form-msg" id="del-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <p>أو ابعت على <a href="mailto:fitorasystem@gmail.com?subject=Delete%20my%20Fitora%20account" dir="ltr">fitorasystem@gmail.com</a> من نفس إيميل الحساب.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Fitora</span>
+    <a href="../">الرئيسية</a>
+    <a href="../privacy/">الخصوصية</a>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function () {
+  var cfg = window.FITORA || {};
+  var form = document.getElementById('del-form');
+  var msg = document.getElementById('del-msg');
+  function say(t, ok) { msg.textContent = t; msg.className = 'form-msg ' + (ok ? 'ok' : 'err'); }
+  function supportId() {
+    var id = localStorage.getItem('fitora.support_id');
+    if (!/^[0-9A-F]{8}$/.test(id || '')) {
+      var a = new Uint8Array(4);
+      crypto.getRandomValues(a);
+      id = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase();
+      localStorage.setItem('fitora.support_id', id);
+    }
+    return id;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('اكتب إيميل الحساب صح.');
+    if (!cfg.url || !cfg.key) return say('ابعت الطلب على الإيميل اللي تحت.');
+    var body = ['طلب حذف الحساب (من الموقع)', email, form.notes.value.trim()].filter(Boolean).join('\n');
+    fetch(cfg.url + '/rest/v1/rpc/send_support_message', {
+      method: 'POST',
+      headers: { apikey: cfg.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_support_id: supportId(), p_category: 'account_delete',
+        p_shop_name: form.shop.value.trim(), p_phone: form.phone.value.trim(), p_body: body })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      say('طلبك وصل. هننفّذه خلال 30 يوم، وممكن نكلمك نتأكد إنه منك.', true);
+    }).catch(function () { say('ماقدرناش نبعت الطلب دلوقتي. جرّب تاني أو ابعت على الإيميل.'); });
+  });
+})();
+</script>
+</body>
+</html>
